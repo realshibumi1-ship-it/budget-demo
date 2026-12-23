@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calm Money: ADHD Budget Planner (Free Demo)</title>
+<meta name="theme-color" content="#3F7D7B">
+<meta name="apple-mobile-web-app-title" content="Calm Money">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+:root{--bg:#FAF6EF;--card:#FFFFFF;--ink:#2E2A26;--muted:#6F675F;--teal:#3F7D7B;--tealink:#FFFFFF;--amber:#E3A542;--sage:#DDE7DD;--line:#E8E0D4;--soft:#F3EDE2}
+[data-theme="night"]{--bg:#1E2225;--card:#292E32;--ink:#F3EEE6;--muted:#ABA59C;--teal:#7FC4BF;--tealink:#16302E;--amber:#EDBB62;--sage:#33413C;--line:#3A4146;--soft:#24292C}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,"Avenir Next",Avenir,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:18px 16px 110px}
+header.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+header.top h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.2px}
+header.top span{color:var(--muted);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px}
+.card h2{font-size:17px;margin:0 0 10px;font-weight:800}
+.hero{background:var(--teal);color:var(--tealink);border:none;text-align:center;padding:26px 18px}
+.hero .lab{font-size:15px;opacity:.9;font-weight:700}
+.hero .num{font-size:60px;font-weight:800;line-height:1.05;margin:6px 0 4px;letter-spacing:-1px}
+.hero .sub{font-size:15px;opacity:.92}
+.hero button.link{color:var(--tealink);text-decoration:underline;background:none;border:0;padding:6px;font-size:14px;cursor:pointer}
+.muted{color:var(--muted)} .small{font-size:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .t{font-weight:700} .row .s{font-size:14px;color:var(--muted)}
+.row .amt{font-weight:800;white-space:nowrap}
+.btn{background:var(--teal);color:var(--tealink);border:0;border-radius:14px;padding:13px 18px;font-weight:800;cursor:pointer;min-height:48px}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn.soft{background:var(--sage);color:var(--ink)}
+.btn.sm{padding:8px 12px;min-height:44px;font-size:15px;border-radius:12px}
+.btn.wide{width:100%}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--sage);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.chip.amber{background:var(--amber);color:#2E2A26}
+.note{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px}
+.banner{background:var(--amber);color:#2E2A26;border:0}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.bar i.over{background:var(--amber)}
+label{display:block;font-weight:700;font-size:15px;margin:12px 0 5px}
+input,select{width:100%;padding:13px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--amber);outline-offset:1px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs div{display:flex;max-width:720px;width:100%}
+nav.tabs button{flex:1;background:none;border:0;padding:8px 2px;font-size:13px;font-weight:700;color:var(--muted);border-radius:12px;min-height:54px;cursor:pointer}
+nav.tabs button b{display:block;font-size:20px;line-height:1.1;font-weight:400}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+.sheet{position:fixed;inset:0;background:rgba(20,20,20,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet .in{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 6px;font-size:20px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:14px;font-size:15px;display:flex;gap:14px;align-items:center;z-index:30;max-width:92vw}
+.toast button{background:none;border:0;color:var(--amber);font-weight:800;cursor:pointer;padding:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--soft);border-radius:14px;padding:12px}
+.stat b{display:block;font-size:22px}
+.steps{display:flex;gap:6px;margin:4px 0 12px}.steps i{flex:1;height:6px;border-radius:9px;background:var(--line)}.steps i.on{background:var(--teal)}
+@media(min-width:760px){.hero .num{font-size:72px}}
+@media print{nav.tabs,.toast,.btn{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabs"><div id="tabs"></div></nav>
+<div id="sheet"></div><div id="toast"></div>
+<script>
+(function(){
+'use strict';
+var KEY='calmMoney.demo.v1', DEMO=true, DEMO_LIMIT=20;
+var S, view='today', undoSnap=null, mem=null, wiz=null;
+function $(q){return document.querySelector(q)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+function pad(n){return (n<10?'0':'')+n}
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function parse(s){var p=String(s).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function today(){return iso(new Date())}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function addMonths(s,n){var d=parse(s),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);var last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(day,last));return iso(d)}
+function diff(a,b){return Math.round((parse(b)-parse(a))/864e5)}
+function nice(s){return parse(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}
+function num(v){var n=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isFinite(n)?Math.round(n*100)/100:0}
+function money(n){n=Math.round((+n||0)*100)/100;var neg=n<0;n=Math.abs(n);var s=n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});return (neg?'-':'')+S.cur+s}
+function money0(n){n=Math.round(+n||0);return (n<0?'-':'')+S.cur+Math.abs(n).toLocaleString()}
+var FREQ={weekly:'Every week',biweekly:'Every 2 weeks',monthly:'Every month',quarterly:'Every 3 months',yearly:'Once a year',once:'Just once'};
+var PAYF={weekly:'Every week',biweekly:'Every 2 weeks',semimonthly:'Twice a month',monthly:'Once a month'};
+function step(d,f){if(f==='weekly')return addDays(d,7);if(f==='biweekly')return addDays(d,14);if(f==='semimonthly'){var x=parse(d),dd=x.getDate();if(dd<15)return iso(new Date(x.getFullYear(),x.getMonth(),15));return iso(new Date(x.getFullYear(),x.getMonth()+1,1))}if(f==='quarterly')return addMonths(d,3);if(f==='yearly')return addMonths(d,12);return addMonths(d,1)}
+function perMonth(b){var m={weekly:52/12,biweekly:26/12,monthly:1,quarterly:1/3,yearly:1/12,once:0};return b.amount*(m[b.freq]||0)}
+
+function blank(){var t=today();return {v:1,example:false,theme:'calm',cur:'$',balance:0,pay:{freq:'biweekly',next:addDays(t,14),amount:0},periodStart:t,bills:[],caps:[],goals:[],debts:[],spends:[],wants:[],wins:[],extra:0,strategy:'snowball',lastOpen:t}}
+function example(){var t=today(),s=blank();s.example=true;s.balance=1240;s.pay={freq:'biweekly',next:addDays(t,9),amount:1650};s.periodStart=addDays(t,-5);
+s.bills=[{id:uid(),name:'Rent',amount:950,freq:'monthly',due:addDays(t,12)},{id:uid(),name:'Phone',amount:65,freq:'monthly',due:addDays(t,4)},{id:uid(),name:'Car insurance',amount:128,freq:'monthly',due:addDays(t,7)},{id:uid(),name:'Streaming',amount:15.99,freq:'monthly',due:addDays(t,2)},{id:uid(),name:'Car registration',amount:84,freq:'yearly',due:addDays(t,70)}];
+var g=uid(),ga=uid();s.caps=[{id:g,name:'Groceries',amount:220},{id:ga,name:'Gas',amount:80}];
+s.goals=[{id:uid(),name:'Emergency cushion',target:1000,saved:150},{id:uid(),name:'Car registration',target:84,saved:20}];
+s.debts=[{id:uid(),name:'Credit card',balance:1840,apr:24.9,min:55},{id:uid(),name:'Store card',balance:420,apr:27.5,min:25},{id:uid(),name:'Car loan',balance:6200,apr:7.9,min:245}];
+s.spends=[{id:uid(),date:addDays(t,-3),amount:64.2,note:'Groceries',cap:g},{id:uid(),date:addDays(t,-2),amount:38,note:'Gas',cap:ga},{id:uid(),date:addDays(t,-1),amount:12.5,note:'Lunch',cap:''}];
+s.wants=[{id:uid(),name:'Wireless earbuds',price:79,added:addDays(t,-3)},{id:uid(),name:'Desk lamp',price:34,added:t}];
+s.wins=[{id:uid(),date:addDays(t,-6),kind:'Let it go',amount:45,note:'Skipped the jacket'},{id:uid(),date:addDays(t,-4),kind:'Paid a bill',amount:0,note:'Electric'}];
+return s}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r)}}catch(e){S=null}
+if(!S&&mem)S=mem;if(!S||S.v!==1)S=example();['bills','caps','goals','debts','spends','wants','wins'].forEach(function(k){if(!Array.isArray(S[k]))S[k]=[]});if(!S.pay)S.pay=blank().pay;if(!S.cur)S.cur='$'}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function snap(){undoSnap=JSON.stringify(S)}
+function toast(msg,canUndo){var h='<div class="toast"><span>'+esc(msg)+'</span>'+(canUndo?'<button data-a="undo">Undo</button>':'')+'</div>';$('#toast').innerHTML=h;clearTimeout(toast.t);toast.t=setTimeout(function(){$('#toast').innerHTML=''},canUndo?7000:3200)}
+
+/* ---------- the math ---------- */
+function payPending(){return S.pay.amount>0&&S.pay.next<=today()}
+function nextPay(){var d=S.pay.next,t=today(),g=0;while(d<=t&&g++<400)d=step(d,S.pay.freq);return d}
+function daysLeft(){return Math.max(1,diff(today(),nextPay()))}
+function billsBefore(){var np=nextPay();return S.bills.filter(function(b){return b.due<np}).sort(function(a,b){return a.due<b.due?-1:1})}
+function capSpent(c){return S.spends.filter(function(x){return x.cap===c.id&&x.date>=S.periodStart}).reduce(function(a,x){return a+x.amount},0)}
+function capLeft(c){return Math.max(0,c.amount-capSpent(c))}
+function sum(a,f){return a.reduce(function(t,x){return t+f(x)},0)}
+function calc(){var bills=sum(billsBefore(),function(b){return b.amount}),caps=sum(S.caps,capLeft),aside=sum(S.goals,function(g){return g.saved});
+var free=S.balance-bills-caps-aside,t=today();var todayFree=sum(S.spends.filter(function(x){return x.date===t&&!x.cap}),function(x){return x.amount});
+var dl=daysLeft(),daily=(free+todayFree)/dl,left=daily-todayFree;return {bills:bills,caps:caps,aside:aside,free:free,days:dl,daily:daily,left:left,todayFree:todayFree}}
+function payoff(extra,strategy){var ds=S.debts.filter(function(d){return d.balance>0}).map(function(d){return {b:d.balance,r:d.apr/1200,m:d.min}});if(!ds.length)return {months:0,interest:0,ok:true};
+ds.sort(function(a,b){return strategy==='avalanche'?b.r-a.r:a.b-b.b});var pool=sum(ds,function(d){return d.m})+(+extra||0),months=0,interest=0;
+while(ds.some(function(d){return d.b>0.005})&&months<720){months++;var avail=pool;ds.forEach(function(d){if(d.b>0){var i=d.b*d.r;interest+=i;d.b+=i}});
+ds.forEach(function(d){if(d.b>0){var p=Math.min(d.m,d.b,avail);d.b-=p;avail-=p}});for(var k=0;k<ds.length&&avail>0.005;k++){if(ds[k].b>0){var p2=Math.min(ds[k].b,avail);ds[k].b-=p2;avail-=p2}}}
+return {months:months,interest:interest,ok:months<720}}
+function monthsToDate(m){var d=new Date();d.setDate(1);d.setMonth(d.getMonth()+m);return d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+
+/* ---------- views ---------- */
+function vToday(){var c=calc(),t=today(),h='';
+if(S.example)h+='<div class="card banner"><b>These are example numbers.</b> Tap around, nothing breaks. When you are ready, swap in yours in 4 small steps.<div class="btns" style="margin-top:10px"><button class="btn sm" data-a="wizard">Use my numbers</button></div></div>';
+if(!S.example&&diff(S.lastOpen,t)>=3)h+='<div class="card"><h2>Welcome back.</h2><p style="margin:0 0 10px">Nothing to catch up on. Type what your bank app says right now and you are current.</p><form data-f="balance" class="btns"><input name="v" inputmode="decimal" placeholder="Balance in your bank app" aria-label="Balance" style="flex:1;min-width:150px"><button class="btn">That is it</button></form></div>';
+if(payPending())h+='<div class="card"><h2>Payday was '+esc(nice(S.pay.next))+'.</h2><p class="muted" style="margin:0 0 10px">Did '+money(S.pay.amount)+' land?</p><div class="btns"><button class="btn" data-a="gotpaid">Yes, add it</button><button class="btn ghost" data-a="sheet" data-s="balance">I will type my balance</button></div></div>';
+var low=c.left<0;
+h+='<div class="card hero"><div class="lab">Safe to spend today</div><div class="num" id="safe">'+(low?money(0):money(c.left))+'</div><div class="sub">'+(low?'Today is used up. Tomorrow adjusts by itself, about '+money(Math.max(0,c.free/c.days))+' a day.':'Bills before payday are already covered.')+'</div><div class="sub">Payday in '+c.days+' day'+(c.days===1?'':'s')+' · '+esc(nice(nextPay()))+'</div><button class="link" data-a="sheet" data-s="math">How is this worked out?</button></div>';
+h+='<div class="btns" style="margin-bottom:14px"><button class="btn" style="flex:2" data-a="sheet" data-s="spend">Add a spend</button><button class="btn ghost" style="flex:1" data-a="sheet" data-s="fit">Can this fit?</button></div>';
+var bb=billsBefore();h+='<div class="card"><h2>Before payday</h2>';
+if(!bb.length)h+='<p class="muted" style="margin:0">No bills between now and payday.</p>';
+bb.forEach(function(b){var w=b.due<t;h+='<div class="row"><div><div class="t">'+esc(b.name)+'</div><div class="s">'+(w?'<span class="chip amber">Waiting</span> ':'')+esc(nice(b.due))+'</div></div><div style="display:flex;align-items:center;gap:10px"><span class="amt">'+money(b.amount)+'</span><button class="btn sm soft" data-a="paybill" data-id="'+b.id+'">Paid</button></div></div>'});
+h+='</div>';
+h+='<div class="card"><h2>Your money right now</h2><div class="grid2"><div class="stat"><span class="small muted">In the bank</span><b>'+money(S.balance)+'</b></div><div class="stat"><span class="small muted">Free until payday</span><b>'+money(Math.max(0,c.free))+'</b></div></div><div class="btns" style="margin-top:12px"><button class="btn sm ghost" data-a="sheet" data-s="balance">Check my money</button></div></div>';
+var sp=S.spends.filter(function(x){return x.date===t});if(sp.length){h+='<div class="card"><h2>Today</h2>';sp.forEach(function(x){h+=spendRow(x)});h+='</div>'}
+return h}
+function spendRow(x){var c=S.caps.filter(function(k){return k.id===x.cap})[0];return '<div class="row"><div><div class="t">'+esc(x.note||'Spend')+'</div><div class="s">'+(c?esc(c.name)+' envelope':'From today\'s number')+' · '+esc(nice(x.date))+'</div></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+money(x.amount)+'</span><button class="btn sm soft" data-a="delspend" data-id="'+x.id+'" aria-label="Remove">✕</button></div></div>'}
+function vBills(){var t=today(),h='<div class="card"><h2>Bills</h2><p class="muted small" style="margin:0 0 8px">Set each one up once. Tap Paid and it moves itself to the next date.</p>';
+var bs=S.bills.slice().sort(function(a,b){return a.due<b.due?-1:1});if(!bs.length)h+='<p class="muted">No bills yet. Add the first one.</p>';
+bs.forEach(function(b){h+='<div class="row"><div><div class="t">'+esc(b.name)+'</div><div class="s">'+(b.due<t?'<span class="chip amber">Waiting</span> ':'')+esc(nice(b.due))+' · '+FREQ[b.freq]+'</div></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+money(b.amount)+'</span><button class="btn sm soft" data-a="paybill" data-id="'+b.id+'">Paid</button><button class="btn sm ghost" data-a="sheet" data-s="bill" data-id="'+b.id+'">Edit</button></div></div>'});
+h+='<div class="btns" style="margin-top:12px"><button class="btn" data-a="sheet" data-s="bill">Add a bill</button></div></div>';
+var pm=sum(S.bills,perMonth);h+='<div class="card"><h2>What your bills really cost</h2><div class="grid2"><div class="stat"><span class="small muted">A month, all in</span><b>'+money(pm)+'</b></div><div class="stat"><span class="small muted">A year</span><b>'+money0(pm*12)+'</b></div></div><p class="muted small" style="margin:10px 0 0">Yearly and every-3-month bills are spread across the months, so they stop being surprises.</p></div>';
+h+='<div class="card"><h2>Reminders on your phone</h2><p class="small" style="margin:0 0 10px">Send every bill to your calendar with a reminder the day before. Works with Apple, Google and Outlook calendars.</p><button class="btn ghost" data-a="ics">Add bills to my calendar</button></div>';return h}
+function vEnv(){var h='<div class="card"><h2>Envelopes</h2><p class="muted small" style="margin:0 0 8px">Money you already know you will spend this pay period. It is held back from your daily number.</p>';
+if(!S.caps.length)h+='<p class="muted">Optional. Groceries and gas are good first ones.</p>';
+S.caps.forEach(function(c){var sp=capSpent(c),pc=c.amount?Math.min(100,sp/c.amount*100):0,over=sp>c.amount;h+='<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><div class="t">'+esc(c.name)+'</div><div><b>'+money(Math.max(0,c.amount-sp))+'</b> <span class="muted small">left of '+money0(c.amount)+'</span> <button class="btn sm ghost" data-a="sheet" data-s="cap" data-id="'+c.id+'">Edit</button></div></div><div class="bar"><i class="'+(over?'over':'')+'" style="width:'+pc+'%"></i></div>'+(over?'<div class="small muted" style="margin-top:4px">'+money(sp-c.amount)+' past the envelope. It came out of your free money, so the daily number already knows.</div>':'')+'</div>'});
+h+='<div class="btns" style="margin-top:12px"><button class="btn" data-a="sheet" data-s="cap">Add an envelope</button></div></div>';
+h+='<div class="card"><h2>Set aside</h2><p class="muted small" style="margin:0 0 8px">Savings and bills you are saving up for. This money stays in your bank but is not counted as spendable.</p>';
+if(!S.goals.length)h+='<p class="muted">Optional. Even '+money0(20)+' counts.</p>';
+S.goals.forEach(function(g){var pc=g.target?Math.min(100,g.saved/g.target*100):0;h+='<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div class="t">'+esc(g.name)+'</div><div><b>'+money0(g.saved)+'</b> <span class="muted small">of '+money0(g.target)+'</span></div></div><div class="bar"><i style="width:'+pc+'%"></i></div><div class="btns" style="margin-top:8px"><button class="btn sm soft" data-a="sheet" data-s="addgoal" data-id="'+g.id+'">Add money</button><button class="btn sm ghost" data-a="sheet" data-s="goal" data-id="'+g.id+'">Edit</button></div></div>'});
+h+='<div class="btns" style="margin-top:12px"><button class="btn" data-a="sheet" data-s="goal">Add a goal</button></div></div>';return h}
+function vWants(){var t=today(),h='<div class="card"><h2>The Parking Lot</h2><p class="small" style="margin:0 0 8px">Want something? Park it here instead of buying it now. After 48 hours you decide with a clear head. Most things stop mattering.</p>';
+if(!S.wants.length)h+='<p class="muted">Nothing parked. Next time something calls your name, put it here first.</p>';
+S.wants.forEach(function(w){var hrs=diff(w.added,t)*24,ready=diff(w.added,t)>=2;h+='<div class="row" style="display:block"><div style="display:flex;justify-content:space-between;gap:10px"><div><div class="t">'+esc(w.name)+'</div><div class="s">'+(ready?'<span class="chip">Ready to decide</span>':'Parked '+(hrs?diff(w.added,t)+' day ago':'today')+' · decide '+esc(nice(addDays(w.added,2))))+'</div></div><span class="amt">'+money(w.price)+'</span></div><div class="btns" style="margin-top:8px"><button class="btn sm soft" data-a="letgo" data-id="'+w.id+'">Let it go</button><button class="btn sm ghost" data-a="buywant" data-id="'+w.id+'">'+(ready?'Still want it, buy':'Buy anyway')+'</button></div></div>'});
+h+='<div class="btns" style="margin-top:12px"><button class="btn" data-a="sheet" data-s="want">Park something</button></div></div>';
+var kept=sum(S.wins,function(w){return +w.amount||0});h+='<div class="card"><h2>Money Kept jar</h2><div class="grid2"><div class="stat"><span class="small muted">Money you kept</span><b>'+money0(kept)+'</b></div><div class="stat"><span class="small muted">Wins logged</span><b>'+S.wins.length+'</b></div></div>';
+S.wins.slice().reverse().slice(0,8).forEach(function(w){h+='<div class="row"><div><div class="t">'+esc(w.kind)+'</div><div class="s">'+esc(w.note||'')+(w.note?' · ':'')+esc(nice(w.date))+'</div></div><span class="amt">'+(w.amount?money0(w.amount):'✓')+'</span></div>'});
+h+='<div class="btns" style="margin-top:12px"><button class="btn sm soft" data-a="win" data-k="No-spend day">No-spend day</button><button class="btn sm soft" data-a="sheet" data-s="cancelwin">Cancelled a subscription</button></div></div>';return h}
+function vMore(){var h='',ps=S.strategy,base=payoff(0,ps),plus=payoff(S.extra,ps),td=sum(S.debts,function(d){return d.balance});
+h+='<div class="card"><h2>Debts</h2>';if(!S.debts.length)h+='<p class="muted">No debts added. Skip this, or add one to see your debt-free date.</p>';
+S.debts.forEach(function(d){h+='<div class="row"><div><div class="t">'+esc(d.name)+'</div><div class="s">'+d.apr+'% · '+money0(d.min)+' a month</div></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">'+money0(d.balance)+'</span><button class="btn sm ghost" data-a="sheet" data-s="debt" data-id="'+d.id+'">Edit</button></div></div>'});
+if(S.debts.length){h+='<div class="note" style="margin-top:10px">'+(base.ok?'Paying the minimums, you are debt-free in <b>'+esc(monthsToDate(base.months))+'</b>.':'The minimums alone do not shrink this. Any extra amount below changes that.')+(S.extra>0&&plus.ok?'<br>With '+money0(S.extra)+' extra a month: <b>'+esc(monthsToDate(plus.months))+'</b>'+(base.ok?', and you keep '+money0(Math.max(0,base.interest-plus.interest))+' in interest.':'.'):'')+'</div>';
+h+='<form data-f="extra"><label>What if I paid this much extra each month?</label><div class="btns"><input name="v" inputmode="decimal" value="'+(S.extra||'')+'" placeholder="25" style="flex:1;min-width:120px"><button class="btn">Show me</button></div></form>';
+h+='<label>Pay off order</label><div class="btns"><button class="btn sm '+(ps==='snowball'?'':'ghost')+'" data-a="strat" data-k="snowball">Smallest first</button><button class="btn sm '+(ps==='avalanche'?'':'ghost')+'" data-a="strat" data-k="avalanche">Highest interest first</button></div><p class="muted small">Total owed: '+money0(td)+'. Smallest first gives quicker wins. Highest interest first costs less overall.</p>'}
+h+='<div class="btns" style="margin-top:8px"><button class="btn" data-a="sheet" data-s="debt">Add a debt</button></div></div>';
+var t=today(),m0=t.slice(0,7),ms=S.spends.filter(function(x){return x.date.slice(0,7)===m0}),tot=sum(ms,function(x){return x.amount});
+h+='<div class="card"><h2>This month</h2><div class="grid2"><div class="stat"><span class="small muted">Spent so far</span><b>'+money(tot)+'</b></div><div class="stat"><span class="small muted">Bills a month</span><b>'+money0(sum(S.bills,perMonth))+'</b></div></div>';
+var by={};ms.forEach(function(x){var c=S.caps.filter(function(k){return k.id===x.cap})[0];var n=c?c.name:'Everyday';by[n]=(by[n]||0)+x.amount});Object.keys(by).sort(function(a,b){return by[b]-by[a]}).forEach(function(n){h+='<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><span class="t">'+esc(n)+'</span><b>'+money(by[n])+'</b></div><div class="bar"><i style="width:'+(tot?by[n]/tot*100:0)+'%"></i></div></div>'});
+if(!ms.length)h+='<p class="muted">Nothing logged this month yet.</p>';
+if(ms.length){h+='<h2 style="margin-top:14px">Recent</h2>';S.spends.slice().reverse().slice(0,10).forEach(function(x){h+=spendRow(x)})}h+='</div>';
+h+='<div class="card"><h2>Payday</h2><div class="row"><div><div class="t">'+money(S.pay.amount)+' · '+PAYF[S.pay.freq]+'</div><div class="s">Next: '+esc(nice(nextPay()))+'</div></div><button class="btn sm ghost" data-a="sheet" data-s="pay">Edit</button></div></div>';
+h+='<div class="card"><h2>Settings</h2><label>Look</label><div class="btns"><button class="btn sm '+(S.theme==='calm'?'':'ghost')+'" data-a="theme" data-k="calm">Calm (light)</button><button class="btn sm '+(S.theme==='night'?'':'ghost')+'" data-a="theme" data-k="night">Night (dark)</button></div>';
+h+='<form data-f="cur"><label>Currency sign</label><div class="btns"><input name="v" maxlength="3" value="'+esc(S.cur)+'" style="width:90px"><button class="btn sm ghost">Save</button></div></form>';
+h+='<label>Your data</label><p class="muted small" style="margin:0 0 8px">Everything stays on this device. No account, no bank login. Download a backup to move it to another phone or computer.</p><div class="btns"><button class="btn sm soft" data-a="backup">Download a backup</button><button class="btn sm soft" data-a="restore">Open a backup</button><button class="btn sm ghost" data-a="wizard">Start fresh</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>';
+h+='<p class="muted small" style="text-align:center">Calm Money is an organizing tool. It is not financial or medical advice.</p>';return h}
+
+/* ---------- sheets (forms) ---------- */
+function field(l,n,v,o){o=o||{};return '<label for="f_'+n+'">'+l+'</label><input id="f_'+n+'" name="'+n+'" value="'+esc(v==null?'':v)+'" '+(o.type?'type="'+o.type+'" ':'')+(o.dec?'inputmode="decimal" ':'')+(o.ph?'placeholder="'+esc(o.ph)+'" ':'')+(o.req?'required ':'')+'>'}
+function sel(l,n,v,opts){return '<label for="f_'+n+'">'+l+'</label><select id="f_'+n+'" name="'+n+'">'+Object.keys(opts).map(function(k){return '<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(opts[k])+'</option>'}).join('')+'</select>'}
+function find(a,id){return a.filter(function(x){return x.id===id})[0]}
+function openSheet(s,id){var h='',t=today(),x;
+if(s==='spend'){var o={'':'Today\'s number (everyday spending)'};S.caps.forEach(function(c){o[c.id]=c.name+' envelope ('+money0(capLeft(c))+' left)'});h='<h3>Add a spend</h3><form data-f="spend">'+field('How much?','amount','',{dec:1,req:1,ph:'12.50'})+sel('From','cap','',o)+field('What was it? (optional)','note','',{ph:'Lunch'})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Add it</button></div></form>'}
+else if(s==='fit'){h='<h3>Can this fit?</h3><p class="muted" style="margin:0">Check before you buy. Nothing is saved.</p><form data-f="fit">'+field('What is it?','name','',{ph:'New headphones'})+field('Price','price','',{dec:1,req:1,ph:'60'})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Check</button></div></form><div id="fitout"></div>'}
+else if(s==='balance'){h='<h3>Check my money</h3><p class="muted" style="margin:0">Open your bank app and type the balance you see. That is all it takes to be current, even after weeks away.</p><form data-f="balance">'+field('Balance right now','v',S.balance||'',{dec:1,req:1})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Update</button></div></form>'}
+else if(s==='math'){var c=calc();h='<h3>How today\'s number works</h3><div class="row"><span>In the bank</span><b>'+money(S.balance)+'</b></div><div class="row"><span>Bills before payday</span><b>− '+money(c.bills)+'</b></div><div class="row"><span>Left in envelopes</span><b>− '+money(c.caps)+'</b></div><div class="row"><span>Set aside</span><b>− '+money(c.aside)+'</b></div><div class="row"><span class="t">Free until payday</span><b>'+money(c.free)+'</b></div><div class="row"><span>Shared over '+c.days+' day'+(c.days===1?'':'s')+'</span><b>'+money(c.daily)+' a day</b></div><div class="row"><span>Spent from it today</span><b>− '+money(c.todayFree)+'</b></div><div class="row"><span class="t">Safe to spend today</span><b>'+money(Math.max(0,c.left))+'</b></div><p class="muted small">Spend less today and the days ahead get a little more.</p>'}
+else if(s==='bill'){x=find(S.bills,id)||{name:'',amount:'',freq:'monthly',due:t};h='<h3>'+(id?'Edit bill':'Add a bill')+'</h3><form data-f="bill" data-id="'+(id||'')+'">'+field('Name','name',x.name,{req:1,ph:'Electric'})+field('Amount','amount',x.amount,{dec:1,req:1})+field('Next due date','due',x.due,{type:'date',req:1})+sel('How often','freq',x.freq,FREQ)+'<div class="btns" style="margin-top:16px"><button class="btn" style="flex:1">Save</button>'+(id?'<button type="button" class="btn ghost" data-a="del" data-k="bills" data-id="'+id+'">Remove</button>':'')+'</div></form>'}
+else if(s==='cap'){x=find(S.caps,id)||{name:'',amount:''};h='<h3>'+(id?'Edit envelope':'Add an envelope')+'</h3><form data-f="cap" data-id="'+(id||'')+'">'+field('Name','name',x.name,{req:1,ph:'Groceries'})+field('Amount each pay period','amount',x.amount,{dec:1,req:1})+'<div class="btns" style="margin-top:16px"><button class="btn" style="flex:1">Save</button>'+(id?'<button type="button" class="btn ghost" data-a="del" data-k="caps" data-id="'+id+'">Remove</button>':'')+'</div></form>'}
+else if(s==='goal'){x=find(S.goals,id)||{name:'',target:'',saved:0};h='<h3>'+(id?'Edit goal':'Add a goal')+'</h3><form data-f="goal" data-id="'+(id||'')+'">'+field('Name','name',x.name,{req:1,ph:'Emergency cushion'})+field('Target','target',x.target,{dec:1,req:1})+field('Already set aside','saved',x.saved,{dec:1})+'<div class="btns" style="margin-top:16px"><button class="btn" style="flex:1">Save</button>'+(id?'<button type="button" class="btn ghost" data-a="del" data-k="goals" data-id="'+id+'">Remove</button>':'')+'</div></form>'}
+else if(s==='addgoal'){x=find(S.goals,id);h='<h3>Add to '+esc(x.name)+'</h3><p class="muted" style="margin:0">This moves money out of your daily number and into this goal. It stays in your bank.</p><form data-f="addgoal" data-id="'+id+'">'+field('How much?','v','',{dec:1,req:1,ph:'20'})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Set it aside</button></div></form>'}
+else if(s==='debt'){x=find(S.debts,id)||{name:'',balance:'',apr:'',min:''};h='<h3>'+(id?'Edit debt':'Add a debt')+'</h3><form data-f="debt" data-id="'+(id||'')+'">'+field('Name','name',x.name,{req:1,ph:'Credit card'})+field('Balance owed','balance',x.balance,{dec:1,req:1})+field('Interest rate (APR %)','apr',x.apr,{dec:1,ph:'24.9'})+field('Minimum payment a month','min',x.min,{dec:1,req:1})+'<div class="btns" style="margin-top:16px"><button class="btn" style="flex:1">Save</button>'+(id?'<button type="button" class="btn ghost" data-a="del" data-k="debts" data-id="'+id+'">Remove</button>':'')+'</div></form>'}
+else if(s==='want'){h='<h3>Park something</h3><form data-f="want">'+field('What do you want?','name','',{req:1,ph:'New headphones'})+field('Price','price','',{dec:1,req:1})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Park it for 48 hours</button></div></form>'}
+else if(s==='cancelwin'){h='<h3>Cancelled a subscription</h3><form data-f="cancelwin">'+field('Which one?','name','',{req:1,ph:'Streaming app'})+field('What it cost a month','price','',{dec:1,req:1})+'<p class="muted small">Logged as a full year kept.</p><div class="btns"><button class="btn wide">Log the win</button></div></form>'}
+else if(s==='pay'){h='<h3>Payday</h3><form data-f="pay">'+field('Take-home pay each payday','amount',S.pay.amount||'',{dec:1,req:1})+sel('How often','freq',S.pay.freq,PAYF)+field('Next payday','next',nextPay(),{type:'date',req:1})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Save</button></div></form>'}
+$('#sheet').innerHTML='<div class="sheet" data-a="closesheet"><div class="in" role="dialog" aria-modal="true">'+h+'<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost wide" data-a="close">Close</button></div></div></div>';var f=$('#sheet input,#sheet select');if(f&&s!=='math')try{f.focus()}catch(e){}}
+function closeSheet(){$('#sheet').innerHTML='';wiz=null}
+
+/* ---------- 4-step setup ---------- */
+function wizard(n){wiz=n;var t=today(),h='<div class="steps">'+[1,2,3,4].map(function(i){return '<i class="'+(i<=n?'on':'')+'"></i>'}).join('')+'</div>';
+if(n===1)h+='<h3>Step 1 of 4: your balance</h3><p class="muted" style="margin:0">Open your bank app. Type the number you see. A rough number is fine.</p><form data-f="w1">'+field('Balance right now','v','',{dec:1,req:1})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Next</button></div></form>';
+if(n===2)h+='<h3>Step 2 of 4: payday</h3><form data-f="w2">'+field('Take-home pay each payday','amount','',{dec:1,req:1})+sel('How often','freq','biweekly',PAYF)+field('Next payday','next',addDays(t,14),{type:'date',req:1})+'<div class="btns" style="margin-top:16px"><button class="btn wide">Next</button></div></form>';
+if(n===3){h+='<h3>Step 3 of 4: your bills</h3><p class="muted" style="margin:0">Add the big ones now. You can add the rest any time.</p>';S.bills.forEach(function(b){h+='<div class="row"><div><div class="t">'+esc(b.name)+'</div><div class="s">'+esc(nice(b.due))+' · '+FREQ[b.freq]+'</div></div><span class="amt">'+money(b.amount)+'</span></div>'});
+h+='<form data-f="w3">'+field('Bill name','name','',{ph:'Rent'})+field('Amount','amount','',{dec:1})+field('Next due date','due',t,{type:'date'})+sel('How often','freq','monthly',FREQ)+'<div class="btns" style="margin-top:16px"><button class="btn soft" style="flex:1" name="go" value="add">Add this bill</button><button class="btn" style="flex:1" name="go" value="next">'+(S.bills.length?'Done with bills':'Skip for now')+'</button></div></form>'}
+if(n===4){var c=calc();h+='<h3>Step 4 of 4: that is it</h3><div class="card hero" style="margin-top:10px"><div class="lab">Safe to spend today</div><div class="num">'+money(Math.max(0,c.left))+'</div><div class="sub">Payday in '+c.days+' day'+(c.days===1?'':'s')+'</div></div><p>Envelopes, goals, debts and the Parking Lot are all optional. Add them when you feel like it, or never.</p><div class="btns"><button class="btn wide" data-a="close">Open my planner</button></div>'}
+$('#sheet').innerHTML='<div class="sheet"><div class="in" role="dialog" aria-modal="true">'+h+(n<4?'<div class="btns" style="margin-top:12px"><button type="button" class="btn ghost wide" data-a="cancelwiz">Not now</button></div>':'')+'</div></div>';var f=$('#sheet input');if(f)try{f.focus()}catch(e){}}
+
+/* ---------- actions ---------- */
+function win(kind,amount,note){S.wins.push({id:uid(),date:today(),kind:kind,amount:amount||0,note:note||''})}
+function demoBlock(){if(DEMO&&S.spends.length>=DEMO_LIMIT){toast('The demo holds '+DEMO_LIMIT+' spends. Everything you typed stays readable.');return true}return false}
+var forms={
+spend:function(d){if(demoBlock())return;var a=num(d.amount);if(a<=0)return toast('Type an amount first.');snap();S.spends.push({id:uid(),date:today(),amount:a,note:d.note||'',cap:d.cap||''});S.balance=Math.round((S.balance-a)*100)/100;closeSheet();toast('Added '+money(a)+'.',true)},
+fit:function(d){var p=num(d.price),c=calc(),o,ok=false;if(p<=0)return;if(p<=Math.max(0,c.left)){ok=true;o='<b>Yes, it fits today.</b> You would have '+money(c.left-p)+' left for today.'}else if(p<=c.free){ok=true;o='<b>It fits, spread out.</b> Your daily number would drop to about '+money((c.free-p)/c.days)+' until payday.'}else o='<b>Not before payday.</b> It is '+money(p-Math.max(0,c.free))+' more than your free money. Park it and look again after you are paid.';
+$('#fitout').innerHTML='<div class="note" style="margin-top:14px">'+o+'</div><div class="btns" style="margin-top:10px"><button type="button" class="btn soft" data-a="parkfit" data-n="'+esc(d.name||'Something I want')+'" data-p="'+p+'">Park it for 48 hours</button>'+(ok?'<button type="button" class="btn ghost" data-a="buyfit" data-n="'+esc(d.name||'')+'" data-p="'+p+'">I bought it</button>':'')+'</div>';return 'keep'},
+balance:function(d){snap();var was=diff(S.lastOpen,today())>=3;S.balance=num(d.v);if(was)win('Came back',0,'Picked it back up');S.lastOpen=today();closeSheet();toast('You are current.',true)},
+bill:function(d,id){if(!d.name||num(d.amount)<=0||!d.due)return toast('Name, amount and date are needed.');snap();var b=find(S.bills,id);if(!b){b={id:uid()};S.bills.push(b)}b.name=d.name;b.amount=num(d.amount);b.due=d.due;b.freq=d.freq;closeSheet();toast('Saved.')},
+cap:function(d,id){if(!d.name)return;snap();var c=find(S.caps,id);if(!c){c={id:uid()};S.caps.push(c)}c.name=d.name;c.amount=num(d.amount);closeSheet();toast('Saved.')},
+goal:function(d,id){if(!d.name)return;snap();var g=find(S.goals,id);if(!g){g={id:uid()};S.goals.push(g)}g.name=d.name;g.target=num(d.target);g.saved=num(d.saved);closeSheet();toast('Saved.')},
+addgoal:function(d,id){var g=find(S.goals,id),a=num(d.v);if(!g||a<=0)return;snap();g.saved=Math.round((g.saved+a)*100)/100;closeSheet();toast(money(a)+' set aside.',true)},
+debt:function(d,id){if(!d.name)return;snap();var x=find(S.debts,id);if(!x){x={id:uid()};S.debts.push(x)}x.name=d.name;x.balance=num(d.balance);x.apr=num(d.apr);x.min=num(d.min);closeSheet();toast('Saved.')},
+want:function(d){if(!d.name)return;snap();S.wants.push({id:uid(),name:d.name,price:num(d.price),added:today()});closeSheet();toast('Parked. Look again in 48 hours.',true)},
+cancelwin:function(d){snap();win('Cancelled a subscription',Math.round(num(d.price)*12),d.name);closeSheet();toast('That is '+money0(num(d.price)*12)+' a year kept.',true)},
+pay:function(d){snap();S.pay={amount:num(d.amount),freq:d.freq,next:d.next};closeSheet();toast('Saved.')},
+extra:function(d){S.extra=num(d.v)},
+cur:function(d){S.cur=(d.v||'$').slice(0,3);toast('Saved.')},
+w1:function(d){S.balance=num(d.v);save();wizard(2);return 'keep'},
+w2:function(d){S.pay={amount:num(d.amount),freq:d.freq,next:d.next};S.periodStart=today();save();wizard(3);return 'keep'},
+w3:function(d){if(d.name&&num(d.amount)>0&&d.due){S.bills.push({id:uid(),name:d.name,amount:num(d.amount),due:d.due,freq:d.freq})}else if(d.go==='add'){toast('Give the bill a name and an amount.');return 'keep'}save();wizard(d.go==='add'?3:4);return 'keep'}
+};
+function download(name,text,type){var b=new Blob([text],{type:type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},500)}
+function ics(){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Calm Money//Bills//EN','CALSCALE:GREGORIAN'],R={weekly:'FREQ=WEEKLY',biweekly:'FREQ=WEEKLY;INTERVAL=2',monthly:'FREQ=MONTHLY',quarterly:'FREQ=MONTHLY;INTERVAL=3',yearly:'FREQ=YEARLY'},st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+S.bills.forEach(function(b){var d=b.due.replace(/-/g,''),e=addDays(b.due,1).replace(/-/g,'');L.push('BEGIN:VEVENT','UID:'+b.id+'@calmmoney','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+e,'SUMMARY:Bill: '+String(b.name).replace(/[,;\\]/g,' ')+' ('+money(b.amount)+')');if(R[b.freq])L.push('RRULE:'+R[b.freq]);L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Bill due tomorrow','TRIGGER:-PT15H','END:VALARM','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\r\n')}
+var acts={
+undo:function(){if(undoSnap){S=JSON.parse(undoSnap);undoSnap=null;$('#toast').innerHTML=''}},
+wizard:function(){S=blank();save();wizard(1);return 'keep'},
+cancelwiz:function(){closeSheet();if(!S.balance&&!S.bills.length){S=example()}},
+close:function(){closeSheet()},
+sheet:function(e){openSheet(e.dataset.s,e.dataset.id);return 'keep'},
+gotpaid:function(){snap();S.balance=Math.round((S.balance+S.pay.amount)*100)/100;S.periodStart=today();S.pay.next=nextPay();toast('Payday added. New pay period.',true)},
+paybill:function(e){var b=find(S.bills,e.dataset.id);if(!b)return;snap();S.balance=Math.round((S.balance-b.amount)*100)/100;if(b.due>=today())win('Paid a bill',0,b.name);if(b.freq==='once'){S.bills=S.bills.filter(function(x){return x!==b})}else{b.due=step(b.due,b.freq)}toast(b.name+' paid.',true)},
+delspend:function(e){var x=find(S.spends,e.dataset.id);if(!x)return;snap();S.spends=S.spends.filter(function(y){return y!==x});S.balance=Math.round((S.balance+x.amount)*100)/100;toast('Removed.',true)},
+del:function(e){snap();var k=e.dataset.k;S[k]=S[k].filter(function(x){return x.id!==e.dataset.id});closeSheet();toast('Removed.',true)},
+letgo:function(e){var w=find(S.wants,e.dataset.id);if(!w)return;snap();S.wants=S.wants.filter(function(x){return x!==w});win('Let it go',w.price,w.name);toast('You kept '+money0(w.price)+'.',true)},
+buywant:function(e){if(demoBlock())return;var w=find(S.wants,e.dataset.id);if(!w)return;snap();S.wants=S.wants.filter(function(x){return x!==w});S.spends.push({id:uid(),date:today(),amount:w.price,note:w.name,cap:''});S.balance=Math.round((S.balance-w.price)*100)/100;toast('Logged '+money(w.price)+'.',true)},
+parkfit:function(e){snap();S.wants.push({id:uid(),name:e.dataset.n,price:num(e.dataset.p),added:today()});closeSheet();view='wants';toast('Parked. Look again in 48 hours.',true)},
+buyfit:function(e){if(demoBlock())return;snap();var p=num(e.dataset.p);S.spends.push({id:uid(),date:today(),amount:p,note:e.dataset.n||'',cap:''});S.balance=Math.round((S.balance-p)*100)/100;closeSheet();toast('Added '+money(p)+'.',true)},
+win:function(e){snap();win(e.dataset.k,0,'');toast('Logged. That counts.',true)},
+strat:function(e){S.strategy=e.dataset.k},
+theme:function(e){S.theme=e.dataset.k},
+backup:function(){download('calm-money-backup-'+today()+'.json',JSON.stringify(S,null,1),'application/json');toast('Backup downloaded.');return 'keep'},
+restore:function(){$('#file').click();return 'keep'},
+ics:function(){if(DEMO){toast('Calendar reminders are in the full planner.');return 'keep'}if(!S.bills.length){toast('Add a bill first.');return 'keep'}download('my-bills.ics',ics(),'text/calendar');toast('Open the file to add your bills.');return 'keep'},
+tab:function(e){view=e.dataset.k;window.scrollTo(0,0)}
+};
+document.addEventListener('click',function(ev){var e=ev.target.closest('[data-a]');if(!e)return;if(e.dataset.a==='closesheet'){if(ev.target===e){closeSheet()}return}var r=acts[e.dataset.a]&&acts[e.dataset.a](e);save();if(r!=='keep')render()});
+document.addEventListener('submit',function(ev){var f=ev.target.closest('form[data-f]');if(!f)return;ev.preventDefault();var d={};[].forEach.call(f.elements,function(el){if(el.name&&el.type!=='submit')d[el.name]=el.value.trim()});if(ev.submitter&&ev.submitter.name)d[ev.submitter.name]=ev.submitter.value;var r=forms[f.dataset.f](d,f.dataset.id);save();if(r!=='keep')render()});
+document.addEventListener('change',function(ev){if(ev.target.id!=='file')return;var fl=ev.target.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){try{var o=JSON.parse(rd.result);if(o&&o.v===1&&Array.isArray(o.bills)){snap();S=o;S.example=false;save();render();toast('Backup opened.',true)}else toast('That file is not a Calm Money backup.')}catch(e){toast('That file could not be read.')}};rd.readAsText(fl)});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape'&&$('#sheet').innerHTML&&wiz===null)closeSheet()});
+
+var TABS=[['today','◎','Today'],['bills','▤','Bills'],['env','✉','Envelopes'],['wants','P','Wants'],['more','⋯','More']];
+function render(){document.documentElement.setAttribute('data-theme',S.theme);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=S.theme==='night'?'#1E2225':'#3F7D7B';
+var v={today:vToday,bills:vBills,env:vEnv,wants:vWants,more:vMore}[view]();
+$('#app').innerHTML='<header class="top"><h1>Calm Money'+(DEMO?' <span class="chip amber">Demo</span>':'')+'</h1><span>'+esc(new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))+'</span></header>'+v;
+$('#tabs').innerHTML=TABS.map(function(t){return '<button class="'+(view===t[0]?'on':'')+'" data-a="tab" data-k="'+t[0]+'"'+(view===t[0]?' aria-current="page"':'')+'><b aria-hidden="true">'+t[1]+'</b>'+t[2]+'</button>'}).join('')}
+load();render();
+if(!S.example&&diff(S.lastOpen,today())<3){S.lastOpen=today();save()}
+
+window.__calm={get state(){return S},calc:calc,payoff:payoff,ics:ics,step:step};
+})();
+</script>
+</body>
+</html>
